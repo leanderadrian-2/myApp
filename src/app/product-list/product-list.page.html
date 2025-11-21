@@ -1,0 +1,113 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Food Products</ion-title>
+    <!-- Cart badge in header -->
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon name="cart" slot="icon-only"></ion-icon>
+        <ion-badge color="danger" *ngIf="getTotalCartItems() > 0">
+          {{ getTotalCartItems() }}
+        </ion-badge>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Food Products</ion-title>
+      <!-- Cart summary in condensed header -->
+      <ion-buttons slot="end" *ngIf="cartItems.length > 0">
+        <ion-note>Cart: {{ getTotalCartItems() }} items</ion-note>
+      </ion-buttons>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Cart Summary -->
+  <ion-card *ngIf="cartItems.length > 0" color="light" class="cart-summary">
+    <ion-card-content>
+      <div class="summary-content">
+        <div class="summary-text">
+          <strong>Cart Summary:</strong> {{ getTotalCartItems() }} items
+        </div>
+        <div class="summary-text">
+          <strong>Total:</strong> {{ getTotalCartValue() }}
+        </div>
+        <ion-button size="small" fill="outline" color="danger" (click)="clearCart()">
+          Clear Cart
+        </ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Food Products Grid -->
+  <ion-grid class="products-grid">
+    <ion-row>
+      <!-- Dynamic products using ngFor -->
+      <ion-col 
+        *ngFor="let product of products"
+        size="12" 
+        size-sm="6" 
+        size-md="4" 
+        size-lg="3"
+        class="product-col">
+        <ion-card class="product-card">
+          <img 
+            [alt]="product.name" 
+            [src]="product.image" 
+            class="product-image" />
+          <ion-card-header>
+            <ion-card-title>{{ product.name }}</ion-card-title>
+            <ion-card-subtitle>{{ product.subtitle }}</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <p class="product-description">{{ product.description }}</p>
+            <div class="price-section">
+              <span class="price">{{ product.price }}</span>
+              <ion-button 
+                size="small" 
+                fill="solid" 
+                color="primary"
+                (click)="addToCart(product)">
+                Add to Cart
+              </ion-button>
+            </div>
+            
+            <!-- Show quantity controls if product is in cart -->
+            <div *ngIf="getProductQuantityInCart(product.id) > 0" class="quantity-controls">
+              <div class="in-cart-indicator">
+                <ion-text color="success">
+                  <small>In cart: {{ getProductQuantityInCart(product.id) }}</small>
+                </ion-text>
+              </div>
+              <div class="quantity-buttons">
+                <ion-button 
+                  size="small" 
+                  fill="outline" 
+                  color="medium"
+                  (click)="decrementQuantity(product)">
+                  -
+                </ion-button>
+                <ion-button 
+                  size="small" 
+                  fill="outline" 
+                  color="primary"
+                  (click)="incrementQuantity(product)">
+                  +
+                </ion-button>
+                <ion-button 
+                  size="small" 
+                  fill="clear" 
+                  color="danger"
+                  (click)="removeFromCart(product.id)">
+                  Remove
+                </ion-button>
+              </div>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

@@ -1,0 +1,168 @@
+.products-grid {
+  padding: 16px;
+}
+
+.product-col {
+  padding: 8px;
+}
+
+.product-card {
+  margin: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.product-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.product-description {
+  margin: 0 0 12px 0;
+  line-height: 1.4;
+  color: var(--ion-color-medium);
+}
+
+.price-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ion-color-light);
+}
+
+.price {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: var(--ion-color-primary);
+}
+
+.quantity-controls {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--ion-color-light);
+}
+
+.in-cart-indicator {
+  text-align: center;
+  margin-bottom: 8px;
+  padding: 4px;
+  background-color: rgba(var(--ion-color-success-rgb), 0.1);
+  border-radius: 4px;
+}
+
+.quantity-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  
+  ion-button {
+    flex: 1;
+    --padding-start: 4px;
+    --padding-end: 4px;
+  }
+}
+
+.cart-summary {
+  margin: 16px;
+  border-left: 4px solid var(--ion-color-primary);
+  
+  .summary-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  
+  .summary-text {
+    font-size: 0.9em;
+  }
+}
+
+ion-card-header {
+  padding-bottom: 8px;
+}
+
+ion-card-title {
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+ion-card-subtitle {
+  color: var(--ion-color-medium);
+}
+
+ion-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+// Cart badge styles
+ion-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 0.7em;
+}
+
+// Responsive adjustments
+@media (max-width: 576px) {
+  .products-grid {
+    padding: 8px;
+  }
+  
+  .product-col {
+    padding: 4px;
+  }
+  
+  .product-image {
+    height: 180px;
+  }
+  
+  .cart-summary .summary-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .price-section {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  
+  .quantity-buttons {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+@media (min-width: 992px) {
+  .product-image {
+    height: 220px;
+  }
+}
+
+// Animation for add to cart
+@keyframes addToCart {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.add-to-cart-animation {
+  animation: addToCart 0.3s ease-in-out;
+}
